@@ -10,11 +10,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Scanner;
 
-/**
- * Консольний клієнт для REST API автомобілів.
- * Запуск:  java -jar car-client.jar [базова-адреса-API]
- * За замовчуванням: http://localhost:8080/api/cars
- */
+
 public class Bk9Lab6ClientApplication {
 
     private static final String DEFAULT_URL = "http://localhost:8080/api/cars";
@@ -234,7 +230,6 @@ public class Bk9Lab6ClientApplication {
         return s.length() <= max ? s : s.substring(0, max - 1) + "…";
     }
 
-    /** Кінець вводу (Ctrl+D / Ctrl+Z) - тихо виходимо з програми. */
     private static class EndOfInput extends RuntimeException {
         EndOfInput() {
             super(null, null, false, false);

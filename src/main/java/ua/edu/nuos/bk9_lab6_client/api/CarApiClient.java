@@ -16,7 +16,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-/** Клієнт REST API: по одному методу на кожну CRUD-операцію. */
 public class CarApiClient {
 
     private final HttpClient http = HttpClient.newBuilder()
@@ -32,7 +31,6 @@ public class CarApiClient {
         return baseUrl;
     }
 
-    // READ (all) - GET /api/cars[?brand=...]
     public List<Car> getAll(String brand) {
         String url = baseUrl;
         if (brand != null && !brand.isBlank()) {
@@ -50,7 +48,6 @@ public class CarApiClient {
         return cars;
     }
 
-    // READ (one) - GET /api/cars/{id}; 404 -> Optional.empty()
     public Optional<Car> getById(int id) {
         HttpResponse<String> r = send(HttpRequest.newBuilder(URI.create(baseUrl + "/" + id)).GET());
         if (r.statusCode() == 404) {
@@ -60,7 +57,6 @@ public class CarApiClient {
         return Optional.of(toCar(r.body()));
     }
 
-    // CREATE - POST /api/cars
     public Car create(Car car) {
         HttpResponse<String> r = send(HttpRequest.newBuilder(URI.create(baseUrl))
                 .header("Content-Type", "application/json")
@@ -69,7 +65,6 @@ public class CarApiClient {
         return toCar(r.body());
     }
 
-    // UPDATE - PUT /api/cars/{id}
     public Car update(int id, Car car) {
         HttpResponse<String> r = send(HttpRequest.newBuilder(URI.create(baseUrl + "/" + id))
                 .header("Content-Type", "application/json")
@@ -78,7 +73,6 @@ public class CarApiClient {
         return toCar(r.body());
     }
 
-    // DELETE - DELETE /api/cars/{id}; true - видалено, false - такого id немає
     public boolean delete(int id) {
         HttpResponse<String> r = send(HttpRequest.newBuilder(URI.create(baseUrl + "/" + id)).DELETE());
         if (r.statusCode() == 404) {
@@ -113,7 +107,6 @@ public class CarApiClient {
         throw new ApiException(r.statusCode(), describeError(r));
     }
 
-    /** Дістає з JSON-відповіді сервера "message" та "errors" (якщо вони є). */
     private String describeError(HttpResponse<String> r) {
         String text = "HTTP " + r.statusCode();
         try {

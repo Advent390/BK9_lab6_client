@@ -6,11 +6,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Мінімальний JSON-парсер і генератор (достатньо для нашого API).
- * parse():  JSON-текст -> Map / List / String / BigDecimal / Boolean / null
- * stringify(): Map / List / String / Number / Boolean / null -> JSON-текст
- */
 public final class Json {
 
     private final String s;

@@ -4,7 +4,6 @@ import java.math.BigDecimal;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** Автомобіль - відповідає CarDto на сервері. */
 public record Car(Integer id,
                   String brand,
                   String model,
@@ -14,7 +13,7 @@ public record Car(Integer id,
                   Integer mileage,
                   BigDecimal price) {
 
-    /** JSON-об'єкт (уже розібраний у Map) -> Car */
+
     public static Car fromMap(Map<String, Object> m) {
         return new Car(
                 intOrNull(m.get("id")),
@@ -27,7 +26,7 @@ public record Car(Integer id,
                 m.get("price") instanceof BigDecimal bd ? bd : null);
     }
 
-    /** Car -> Map для відправки у вигляді JSON. id не відправляємо: сервер бере його з адреси / генерує сам. */
+
     public Map<String, Object> toMap() {
         Map<String, Object> m = new LinkedHashMap<>();
         m.put("brand", brand);
